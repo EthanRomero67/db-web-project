@@ -1,0 +1,17 @@
+{
+  "name": "db-web-project",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Databases/Web 1 project: web front end + Data API Builder + SQL Server",
+  "scripts": {
+    "postinstall": "scripts\\setup.bat",
+    "schema": "scripts\\schema.bat",
+    "data": "scripts\\data.bat",
+    "startdab": "scripts\\start-dab.bat",
+    "startfilestore": "scripts\\start-filestore.bat",
+    "start": "concurrently -k -n DAB,FILES \"scripts\\start-dab.bat\" \"scripts\\start-filestore.bat\""
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.6"
+  }
+}
