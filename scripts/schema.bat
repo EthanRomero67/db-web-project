@@ -6,6 +6,9 @@ if not exist "..\config\.env" (
 )
 for /f "usebackq eol=# tokens=1,* delims==" %%a in ("..\config\.env") do set "%%a=%%b"
 
+echo DB_SERVER is [%DB_SERVER%]
+pause
+
 where sqlcmd >nul 2>nul
 if errorlevel 1 (
   echo sqlcmd was not found.
