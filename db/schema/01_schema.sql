@@ -1,23 +1,99 @@
 USE Project3D63W5;
 GO
 
-CREATE TABLE dbo.Author (
-    AuthorId INT IDENTITY(100,1) PRIMARY KEY,
-    -- using UNIQUE for usability of the UI:
-    AuthorName NVARCHAR(200) UNIQUE NOT NULL, 
+CREATE TABLE AttackType
+(
+    AttackTypeId TINYINT PRIMARY KEY,
+    AttackTypeName VARCHAR(10),
+    AttackTypeDescription VARCHAR(255)
 );
 GO
 
-CREATE TABLE dbo.Book (
-    BookId INT IDENTITY(1,1) PRIMARY KEY,
-    EnglishTitle VARCHAR(200) NOT NULL,
-    OriginalTitle NVARCHAR(200),
-    AuthorId INT,
-    FirstEditionYear INT,
-    -- UUID of the cover image held by the file-store service (file-store/server.js).
-    -- NULL = no cover. No foreign key is possible: the file lives outside the database.
-    CoverImageId UNIQUEIDENTIFIER NULL,
-    FOREIGN KEY (AuthorId) REFERENCES dbo.Author(AuthorId)
+CREATE TABLE Role
+(
+    RoleId TINYINT PRIMARY KEY,
+    RoleName VARCHAR(20)
 );
 GO
 
+CREATE TABLE Playstyle
+(
+    PlayStyleId TINYINT PRIMARY KEY,
+    PlayStyleDescription VARCHAR(255),
+    PlayStyleName VARCHAR(10)
+);
+GO
+
+CREATE TABLE SubRole
+(
+    SubRoleId TINYINT PRIMARY KEY,
+    SubRoleName VARCHAR(10)
+);
+GO
+
+CREATE TABLE MapType
+(
+    TypeId TINYINT PRIMARY KEY,
+    TypeName VARCHAR(10)
+);
+GO
+
+CREATE TABLE RangeType
+(
+    RangeTypeId TINYINT PRIMARY KEY,
+    AttackTypeId TINYINT NOT NULL,
+    RangeTypeName VARCHAR(10),
+    RangeTypeDescription VARCHAR(255),
+
+    FOREIGN KEY (AttackTypeId)
+        REFERENCES AttackType(AttackTypeId)
+);
+GO
+
+CREATE TABLE Hero
+(
+    HeroId TINYINT PRIMARY KEY,
+    AttackTypeId TINYINT NOT NULL,
+    RoleId TINYINT NOT NULL,
+    SubRoleId TINYINT NOT NULL,
+    HeroName VARCHAR(50),
+    HeroHealth SMALLINT,
+    HeroDescription VARCHAR(255),
+    DateAdded DATE,
+
+    FOREIGN KEY (AttackTypeId)
+        REFERENCES AttackType(AttackTypeId),
+
+    FOREIGN KEY (RoleId)
+        REFERENCES Role(RoleId),
+
+    FOREIGN KEY (SubRoleId)
+        REFERENCES SubRole(SubRoleId)
+);
+GO
+
+CREATE TABLE Map
+(
+    MapId TINYINT PRIMARY KEY,
+    TypeId TINYINT NOT NULL,
+    MapName VARCHAR(50),
+
+    FOREIGN KEY (TypeId)
+        REFERENCES MapType(TypeId)
+);
+GO
+
+CREATE TABLE HeroPlaystyle
+(
+    HeroId TINYINT,
+    PlayStyleId TINYINT,
+
+    PRIMARY KEY (HeroId, PlayStyleId),
+
+    FOREIGN KEY (HeroId)
+        REFERENCES Hero(HeroId),
+
+    FOREIGN KEY (PlayStyleId)
+        REFERENCES Playstyle(PlayStyleId)
+);
+GO
