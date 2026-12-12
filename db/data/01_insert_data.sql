@@ -73,3 +73,54 @@ VALUES
 (10, 2, 3, 10, 'Kiriko', 225, 'Mobile support hero', '2022-10-04');
 GO
 
+INSERT INTO Map
+VALUES
+(1, 1, 'Ilios'),
+(2, 1, 'Lijiang Tower'),
+(3, 1, 'Nepal'),
+(4, 1, 'Oasis'),
+(5, 1, 'Busan'),
+
+(6, 2, 'Route 66'),
+(7, 2, 'Junkertown'),
+(8, 2, 'Havana'),
+(9, 2, 'Rialto'),
+(10, 2, 'Dorado'),
+
+(11, 3, 'Kings Row'),
+(12, 3, 'Numbani'),
+(13, 3, 'Eichenwalde'),
+(14, 3, 'Hollywood'),
+(15, 3, 'Midtown'),
+
+(16, 4, 'New Queen Street'),
+(17, 4, 'Colosseo'),
+(18, 4, 'Esperanca'),
+
+(19, 5, 'Suravasa'),
+(20, 5, 'New Junk City');
+GO
+
+INSERT INTO HeroPlaystyle
+VALUES
+(3, 3), -- Sigma -> Poke
+
+(4, 1), -- Tracer -> Dive
+(4, 5), -- Tracer -> Flank
+
+(5, 3), -- Hanzo -> Poke
+
+(6, 3), -- Widowmaker -> Poke
+
+(7, 2), -- Junkrat -> Brawl
+(7, 6), -- Junkrat -> Bunker
+
+(8, 4), -- Mercy -> Rush
+(8, 1), -- Mercy -> Dive
+
+(9, 2), -- Moira -> Brawl
+(9, 4), -- Moira -> Rush
+
+(10, 1), -- Kiriko -> Dive
+(10, 4); -- Kiriko -> Rush
+GO
