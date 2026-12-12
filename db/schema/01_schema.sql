@@ -4,7 +4,7 @@ GO
 CREATE TABLE AttackType
 (
     AttackTypeId TINYINT PRIMARY KEY,
-    AttackTypeName VARCHAR(10),
+    AttackTypeName VARCHAR(20),
     AttackTypeDescription VARCHAR(255)
 );
 GO
@@ -20,21 +20,21 @@ CREATE TABLE Playstyle
 (
     PlayStyleId TINYINT PRIMARY KEY,
     PlayStyleDescription VARCHAR(255),
-    PlayStyleName VARCHAR(10)
+    PlayStyleName VARCHAR(20)
 );
 GO
 
 CREATE TABLE SubRole
 (
     SubRoleId TINYINT PRIMARY KEY,
-    SubRoleName VARCHAR(10)
+    SubRoleName VARCHAR(20)
 );
 GO
 
 CREATE TABLE MapType
 (
     TypeId TINYINT PRIMARY KEY,
-    TypeName VARCHAR(10)
+    TypeName VARCHAR(20)
 );
 GO
 
@@ -42,7 +42,7 @@ CREATE TABLE RangeType
 (
     RangeTypeId TINYINT PRIMARY KEY,
     AttackTypeId TINYINT NOT NULL,
-    RangeTypeName VARCHAR(10),
+    RangeTypeName VARCHAR(20),
     RangeTypeDescription VARCHAR(255),
 
     FOREIGN KEY (AttackTypeId)

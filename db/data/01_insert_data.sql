@@ -1,55 +1,75 @@
 ﻿USE Project3D63W5;
 GO
 
-DELETE FROM dbo.Book;
-GO
-
-DELETE FROM dbo.Author;
-GO
-
-INSERT INTO dbo.Author (AuthorName) VALUES
-(N'Miguel de Cervantes'),
-(N'Sun Tzu'),
-(N'Charles Darwin'),
-(N'Plato'),
-(N'Antoine de Saint-Exupéry');
-GO
-
-INSERT INTO dbo.Book (EnglishTitle, OriginalTitle, AuthorId, CoverImageId, FirstEditionYear)
+INSERT INTO Role
 VALUES
-(
-    'Don Quixote',
-    'El Ingenioso Hidalgo Don Quijote de la Mancha',
-    (SELECT AuthorId FROM Author WHERE AuthorName = N'Miguel de Cervantes'),
-    (SELECT Id FROM StoredFile WHERE Filename LIKE 'DonQuixote%'),
-    1605
-),
-(
-    'The Art of War', 
-    N'孫子兵法', 
-    (SELECT AuthorId FROM Author WHERE AuthorName = N'Sun Tzu'), 
-    (SELECT Id FROM StoredFile WHERE Filename LIKE 'TheArtOfWar%'),
-    NULL
-),
-(
-    'On the Origin of Species', 
-    NULL, 
-    (SELECT AuthorId FROM Author WHERE AuthorName = N'Charles Darwin'),
-    (SELECT Id FROM StoredFile WHERE Filename LIKE 'OnTheOriginOfSpecies%'),
-    1859
-),
-(
-    'The Republic', 
-    N'Πολιτεία', 
-    (SELECT AuthorId FROM Author WHERE AuthorName = N'Plato'),
-    (SELECT Id FROM StoredFile WHERE Filename LIKE 'TheRepublic%'),
-    -375
-),
-(
-    'The Little Prince', 
-    'Le Petit Prince', 
-    (SELECT AuthorId FROM Author WHERE AuthorName = N'Antoine de Saint-Exupéry'),
-    (SELECT Id FROM StoredFile WHERE Filename LIKE 'LePetitPrince%'),
-    1943
-);
+(1, 'Tank'),
+(2, 'Damage'),
+(3, 'Support');
 GO
+
+INSERT INTO AttackType
+VALUES
+(1, 'Hitscan', 'Instant hit weapon'),
+(2, 'Projectile', 'Projectile based weapon'),
+(3, 'Melee', 'Close range attacks');
+GO
+
+INSERT INTO SubRole
+VALUES
+(1, 'Bruiser'),
+(2, 'Initiator'),
+(3, 'Stalwart'),
+(4, 'Flanker'),
+(5, 'Recon'),
+(6, 'Sharpshooter'),
+(7, 'Specialist'),
+(8, 'Medic'),
+(9, 'Survivor'),
+(10, 'Tactician');
+GO
+
+INSERT INTO Playstyle
+VALUES
+(1, 'Fast high-mobility team composition', 'Dive'),
+(2, 'Close-range team composition', 'Brawl'),
+(3, 'Long-range pressure composition', 'Poke'),
+(4, 'Fast speed-boosted brawl composition', 'Rush'),
+(5, 'Focuses on side-angle picks', 'Flank'),
+(6, 'Defensive area-control composition', 'Bunker');
+GO
+
+INSERT INTO RangeType
+VALUES
+(1, 1, 'Long', 'Long range hitscan attacks'),
+(2, 1, 'Medium', 'Medium range hitscan attacks'),
+(3, 2, 'Long', 'Long range projectile attacks'),
+(4, 2, 'Medium', 'Medium range projectile attacks'),
+(5, 3, 'Close', 'Close range melee attacks');
+GO
+
+INSERT INTO MapType
+VALUES
+(1, 'Control'),
+(2, 'Escort'),
+(3, 'Hybrid'),
+(4, 'Push'),
+(5, 'Flashpoint');
+GO
+
+INSERT INTO Hero
+VALUES
+(1, 3, 1, 1, 'Reinhardt', 625, 'Crusader tank hero', '2016-05-24'),
+(2, 2, 1, 2, 'Winston', 475, 'Mobile scientist tank', '2016-05-24'),
+(3, 1, 1, 3, 'Sigma', 550, 'Gravity manipulating tank', '2019-08-13'),
+
+(4, 1, 2, 4, 'Tracer', 175, 'Mobile time-jumping hero', '2016-05-24'),
+(5, 2, 2, 5, 'Hanzo', 250, 'Projectile archer hero', '2016-05-24'),
+(6, 1, 2, 6, 'Widowmaker', 200, 'Long range sniper hero', '2016-05-24'),
+(7, 2, 2, 7, 'Junkrat', 250, 'Explosives specialist hero', '2016-05-24'),
+
+(8, 2, 3, 8, 'Mercy', 225, 'Healing support hero', '2016-05-24'),
+(9, 2, 3, 9, 'Moira', 250, 'Self-sustaining support hero', '2017-11-16'),
+(10, 2, 3, 10, 'Kiriko', 225, 'Mobile support hero', '2022-10-04');
+GO
+
