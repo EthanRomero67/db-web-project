@@ -124,3 +124,19 @@ VALUES
 (10, 1), -- Kiriko -> Dive
 (10, 4); -- Kiriko -> Rush
 GO
+
+INSERT INTO Hero
+VALUES
+(11, 2, 1, 2, 'DVa', 650, 'Mobile mech tank hero', '2016-05-24'),
+(12, 3, 1, 1, 'Reaper', 300, 'Close-range damage hero', '2016-05-24'),
+(13, 2, 2, 4, 'Genji', 250, 'Cybernetic ninja hero', '2016-05-24'),
+(14, 1, 2, 7, 'Cassidy', 275, 'Revolver-wielding hero', '2016-05-24'),
+(15, 2, 3, 8, 'Ana', 250, 'Long-range support hero', '2016-07-19'),
+(16, 1, 2, 6, 'Ashe', 250, 'Rifle-wielding damage hero', '2018-11-13'),
+(17, 2, 3, 10, 'Baptiste', 250, 'Combat medic support hero', '2019-03-19'),
+(18, 2, 3, 8, 'Brigitte', 250, 'Armored support hero', '2018-03-20'),
+(19, 2, 1, 1, 'Junker Queen', 450, 'Aggressive tank hero', '2022-06-28'),
+(20, 2, 3, 9, 'Lucio', 225, 'Speed boosting support hero', '2016-05-24'),
+(21, 2, 1, 3, 'Orisa', 625, 'Defensive omnic tank hero', '2017-03-21'),
+(22, 2, 2, 4, 'Sombra', 225, 'Stealth hacker hero', '2016-11-15');
+GO

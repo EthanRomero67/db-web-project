@@ -31,6 +31,3 @@ FROM Hero
 WHERE RoleId = 2
 WITH CHECK OPTION;
 GO
-
-SELECT * FROM vwHeroRoles;
-SELECT * FROM vwDamageHeroes;
